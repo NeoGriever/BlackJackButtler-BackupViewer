@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BlackJackButtler.BackupViewer.ViewModels"
+             x:Class="BlackJackButtler.BackupViewer.Views.StatsTab"
+             x:DataType="vm:StatsTabViewModel">
+
+    <DockPanel Margin="8">
+        <!-- Top: Stats summary -->
+        <Border DockPanel.Dock="Top" Padding="8" Background="#10000000" CornerRadius="4" Margin="0,0,0,8">
+            <TextBlock Text="{Binding StatsSummary}"
+                       FontFamily="Consolas,Liberation Mono,monospace" FontSize="13"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+            <Button Content="Reload" Command="{Binding ReloadCommand}" />
+            <Button Content="Export Stats..." Command="{Binding ExportStatsCommand}" />
+            <Button Content="Export Log..." Command="{Binding ExportLogCommand}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding StatusText}" FontSize="11" Opacity="0.7" Margin="8,0,0,0" />
+        </StackPanel>
+
+        <!-- Log file selector + content -->
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBlock DockPanel.Dock="Left" Text="Log File: " VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox ItemsSource="{Binding LogFileNames}"
+                          SelectedIndex="{Binding SelectedLogIndex}"
+                          HorizontalAlignment="Stretch" />
+            </DockPanel>
+
+            <!-- Log content -->
+            <TextBox Text="{Binding LogContent}"
+                     IsReadOnly="True"
+                     AcceptsReturn="True"
+                     TextWrapping="NoWrap"
+                     FontFamily="Consolas,Liberation Mono,monospace" FontSize="12" />
+        </DockPanel>
+    </DockPanel>
+</UserControl>

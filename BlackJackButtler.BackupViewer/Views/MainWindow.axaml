@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BlackJackButtler.BackupViewer.ViewModels"
+        xmlns:views="using:BlackJackButtler.BackupViewer.Views"
+        x:Class="BlackJackButtler.BackupViewer.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="BJB Backup Viewer"
+        Width="900" Height="700"
+        MinWidth="600" MinHeight="400">
+
+    <DockPanel>
+        <!-- Top bar: Path display + Browse + Reload (only when loaded) -->
+        <Border DockPanel.Dock="Top" Padding="8" Background="#20000000" IsVisible="{Binding IsLoaded}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Browse..." Command="{Binding BrowseCommand}" Margin="8,0,0,0" />
+                <Button DockPanel.Dock="Right" Content="Reload All" Command="{Binding ReloadAllCommand}" Margin="4,0,0,0" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding CurrentPath}" TextTrimming="CharacterEllipsis"
+                           FontFamily="Consolas,Liberation Mono,monospace" FontSize="12" />
+            </DockPanel>
+        </Border>
+
+        <!-- Bottom status bar -->
+        <Border DockPanel.Dock="Bottom" Padding="8,4" Background="#10000000">
+            <TextBlock Text="{Binding StatusText}" FontSize="11"
+                       FontFamily="Consolas,Liberation Mono,monospace" />
+        </Border>
+
+        <!-- Main content: either not-loaded UI or tabs -->
+        <Panel>
+            <!-- Not-loaded UI: info text + path input + browse button -->
+            <StackPanel IsVisible="{Binding !IsLoaded}"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Spacing="16" Margin="40" MaxWidth="600">
+                <TextBlock Text="BlackJackButtler.json wurde nicht gefunden."
+                           FontSize="16" HorizontalAlignment="Center" Opacity="0.8" />
+                <TextBlock Text="Bitte den Pfad zur BlackJackButtler.json angeben:"
+                           FontSize="13" HorizontalAlignment="Center" Opacity="0.6" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="&#x1F4C1;" Command="{Binding BrowseCommand}"
+                            Margin="8,0,0,0" VerticalAlignment="Center" FontSize="16" Padding="8,4" />
+                    <TextBox Text="{Binding BrowseFilePath, Mode=TwoWay}"
+                             FontFamily="Consolas,Liberation Mono,monospace" FontSize="12"
+                             Watermark="Pfad zur BlackJackButtler.json..." />
+                </DockPanel>
+            </StackPanel>
+
+            <!-- Tab control when loaded -->
+            <TabControl IsVisible="{Binding IsLoaded}" Margin="4">
+                <TabItem Header="Configuration">
+                    <views:ConfigTab DataContext="{Binding ConfigTab}" />
+                </TabItem>
+                <TabItem Header="Session">
+                    <views:SessionTab DataContext="{Binding SessionTab}" />
+                </TabItem>
+                <TabItem Header="Stats &amp; Logs">
+                    <views:StatsTab DataContext="{Binding StatsTab}" />
+                </TabItem>
+            </TabControl>
+        </Panel>
+    </DockPanel>
+</Window>

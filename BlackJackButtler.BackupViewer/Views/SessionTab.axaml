@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BlackJackButtler.BackupViewer.ViewModels"
+             x:Class="BlackJackButtler.BackupViewer.Views.SessionTab"
+             x:DataType="vm:SessionTabViewModel">
+
+    <DockPanel Margin="8">
+        <!-- No session placeholder -->
+        <TextBlock IsVisible="{Binding !HasSession}"
+                   Text="{Binding Summary}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   FontSize="14" Opacity="0.6" TextWrapping="Wrap" />
+
+        <!-- Session content -->
+        <Panel IsVisible="{Binding HasSession}">
+            <DockPanel>
+                <!-- Top: Summary -->
+                <Border DockPanel.Dock="Top" Padding="8" Background="#10000000" CornerRadius="4" Margin="0,0,0,8">
+                    <TextBlock Text="{Binding Summary}"
+                               FontFamily="Consolas,Liberation Mono,monospace" FontSize="12"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Buttons -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                    <Button Content="Reload" Command="{Binding ReloadCommand}" />
+                    <Button Content="Export Session..." Command="{Binding ExportCommand}" />
+                    <Button Content="Save Back" Command="{Binding SaveBackCommand}" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding StatusText}" FontSize="11" Opacity="0.7" Margin="8,0,0,0" />
+                </StackPanel>
+
+                <!-- JSON Editor -->
+                <TextBox Text="{Binding JsonText}"
+                         AcceptsReturn="True" AcceptsTab="True"
+                         TextWrapping="NoWrap"
+                         FontFamily="Consolas,Liberation Mono,monospace" FontSize="12" />
+            </DockPanel>
+        </Panel>
+    </DockPanel>
+</UserControl>
